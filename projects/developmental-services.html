@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Predicting Developmental Service Use Project</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+  <a href="/#projects" class="back-button">← Back to Projects</a>
+  <h2>Predicting Developmental Service Use Among U.S. Children With Developmental Disabilities</h2>
+
+  <p>
+    This project uses machine learning to investigate factors related to current
+    developmental service use among U.S. children with developmental disabilities. Using
+    data from the 2023 National Survey of Children's Health, it looks at whether
+    demographic, diagnostic, healthcare access, and family-related characteristics can
+    predict whether a child is currently receiving special developmental services.
+  </p>
+
+  <h4>Project Overview</h4>
+    <p>
+      This independent research project compares logistic regression and random forest
+      classification models to predict current developmental service use. The analysis
+      focuses on identifying patterns in service use and evaluating the predictive
+      value of different child and family characteristics. Model performance was assessed
+      using stratified cross-validation and a test dataset.
+    </p>
+
+  <h4>Key Features</h4>
+    <ul>
+      <li>Analysis of the 2023 National Survey of Children's Health</li>
+      <li>Development of a study population of 8,507 children with selected developmental conditions</li>
+      <li>Feature engineering to create a binary developmental service-use outcome</li>
+      <li>Comparison of logistic regression and random forest classifiers against a baseline model</li>
+      <li>Missing-value imputation and one-hot encoding of categorical predictors</li>
+      <li>Model evaluation using accuracy, precision, recall, F1-score, specificity, and ROC-AUC</li>
+      <li>Permutation importance analysis to identify influential predictors</li>
+    </ul>
+
+  <h4>Dataset</h4>
+    <p>
+      The project uses the 2023 National Survey of Children's Health (NSCH), a nationally
+      representative survey collecting information about children's health and well-being.
+      The original dataset contained 55,162 observations. The study population was restricted
+      to children with at least one of seven selected developmental conditions, resulting
+      in 8,507 observations with a known service-use outcome.
+    </p>
+    <p>
+      The outcome variable indicates whether a child is currently receiving special services
+      to meet developmental needs, including speech, occupational, physical, or behavioral
+      therapies. Eighteen demographic, diagnostic, healthcare access, and family-related
+      predictors were included in the analysis.
+    </p>
+
+  <h4>Model Approach</h4>
+    <p>
+      Data preprocessing included median imputation for numerical variables, most-frequent
+      imputation for categorical variables, and one-hot encoding. Numerical standardization
+      was applied for logistic regression. The dataset was divided into stratified training
+      and testing sets using an 80/20 split, using five-fold stratified cross-validation
+      on the training data.
+    </p>
+    <p>
+      Logistic regression was selected for its interpretability and suitability for binary
+      classification, while random forest was used to capture potentially more complex
+      relationships among predictors. A baseline classifier predicting the majority class
+      was included for comparison.
+    </p>
+
+  <h4>Model Performance</h4>
+    <table>
+      <tr>
+        <th>Metric</th>
+        <th>Logistic Regression</th>
+        <th>Random Forest</th>
+      </tr>
+      <tr>
+        <td>Accuracy</td>
+        <td>67.45%</td>
+        <td>67.10%</td>
+      </tr>
+      <tr>
+        <td>Precision</td>
+        <td>68.81%</td>
+        <td>70.43%</td>
+      </tr>
+      <tr>
+        <td>Recall</td>
+        <td>63.12%</td>
+        <td>58.27%</td>
+      </tr>
+      <tr>
+        <td>F1-Score</td>
+        <td>65.84%</td>
+        <td>63.78%</td>
+      </tr>
+      <tr>
+        <td>ROC-AUC</td>
+        <td>0.7450</td>
+        <td>0.7442</td>
+      </tr>
+    </table>
+
+  <h4>Results</h4>
+    <p>
+      Both machine learning models outperformed the baseline classifier. Logistic regression
+      achieved slightly higher overall test performance, with an accuracy of 67.45% and
+      ROC-AUC of 0.7450. Random forest achieved higher precision and specificity, while
+      logistic regression identified a greater proportion of children currently receiving
+      services.
+    </p>
+    <p>
+      Permutation importance analysis found that child age was the most influential predictor
+      in the logistic regression model, followed by several developmental diagnosis indicators.
+      These results suggest that child and developmental characteristics contribute to
+      predicting service use, although the models demonstrated moderate predictive performance.
+    </p>
+
+  <h4>Limitations</h4>
+    <ul>
+      <li>Survey responses are parent- or caregiver-reported.</li>
+      <li>Survey weights and complex survey design were not incorporated into the analysis.</li>
+      <li>The models predict reported service use, not clinical need or unmet service needs.</li>
+      <li>Some potentially relevant variables were excluded due to missing data.</li>
+    </ul>
+
+  <h4>My Contributions</h4>
+    <ul>
+      <li>Prepared and processed 2023 NSCH survey data and defined the study population</li>
+      <li>Engineered the binary developmental service-use outcome and selected 18 candidate predictors</li>
+      <li>Developed logistic regression and random forest classification pipelines</li>
+      <li>Performed stratified train-test splitting and five-fold cross-validation</li>
+      <li>Evaluated model performance using classification metrics, confusion matrices, and ROC curves</li>
+      <li>Conducted permutation importance analysis to examine influential predictors</li>
+      <li>Interpreted findings and communicated results through a research presentation</li>
+    </ul>
+
+  <h4>Tools</h4>
+    <p>
+      Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn
+    </p>
+
+  <h4>Links</h4>
+    <p>
+      <a href="https://github.com/oliviagette/predicting-developmental-services"
+         target="_blank" style="color:#2563eb;">
+        View on GitHub
+      </a>
+    </p>
+    <p>
+      <a href="https://www.census.gov/programs-surveys/nsch/data/datasets.html"
+         target="_blank" style="color:#2563eb;">
+        View Dataset Source
+      </a>
+    </p>
+
+  <div style="margin-top: 30px;">
+    <a href="/#projects" class="back-button">← Back to Projects</a>
+  </div>
+
+</div>
+
+</body>
+</html>
